@@ -104,37 +104,38 @@ WITH base1 AS (SELECT "ADEK Applicant ID",
        CASE WHEN "Transcript Term" = 0 THEN 'AIP cannot be submitted' ELSE "Latest CGPA" END AS "Latest CGPA",
        CASE WHEN "Transcript Term" = 0 THEN 'AIP cannot be submitted' ELSE "Latest GPA" END AS "Latest GPA",
        "AIP Submitted as on",
-       "AIP Reason",
-       CASE WHEN "Is the student's attainment improving or declining from last transcript?" = 0 THEN 'AIP cannot be submitted' ELSE "Is the student's attainment improving or declining from last transcript?" END AS "Is the student's attainment improving or declining from last transcript?",
-       CASE WHEN "Courses failed during pathway status" = 0 THEN 'AIP cannot be submitted' ELSE "Courses failed during pathway status" END AS "Courses failed during pathway status",
-       CASE WHEN "Summary of academic challenges" = 0 THEN 'AIP cannot be submitted' ELSE "Summary of academic challenges" END AS "Summary of academic challenges",
-       CASE WHEN "Summary of student's attitude and attendance" = 0 THEN 'AIP cannot be submitted' ELSE "Summary of student's attitude and attendance" END AS "Summary of student's attitude and attendance",
-       CASE WHEN "Transcript Term" = 0 THEN 'AIP cannot be submitted' ELSE "Current cumulative credit hours / units completed" END AS "Current cumulative credit hours / units completed",
-       CASE WHEN "Transcript Term" = 0 THEN 'AIP cannot be submitted' ELSE "Credit hours / units remaining until pathway competition" END AS "Credit hours / units remaining until pathway competition",
-       CASE WHEN "Transcript Term" = 0 THEN 'AIP cannot be submitted' ELSE "Average CGPA / WAM required in remaining credit hours / units to achieve scholarship attainment benchmarks" END AS "Average CGPA / WAM required in remaining credit hours / units to achieve scholarship attainment benchmarks",
-       CASE WHEN "Transcript Term" = 0 THEN 'AIP cannot be submitted' ELSE "Semesters / terms available to achieve scholarship threshold of 2.5 CGPA / 55% WAM" END AS "Semesters / terms available to achieve scholarship threshold of 2.5 CGPA / 55% WAM",
-       CASE WHEN "Intervention Planning - Semester / Term" = 0 THEN 'AIP cannot be submitted' ELSE "Intervention Planning - Semester / Term" END AS "Intervention Planning - Semester / Term",
-       CASE WHEN "Transcript Term" = 0 THEN 'AIP cannot be submitted' ELSE "Desired target CGPA / WAM for end of semester" END AS "Desired target CGPA / WAM for end of semester",
-       CASE WHEN "Transcript Term" = 0 THEN 'AIP cannot be submitted' ELSE "No. of credits / units to be taken" END AS "No. of credits / units to be taken",
-       CASE WHEN "Transcript Term" = 0 THEN 'AIP cannot be submitted' ELSE "Target GPA / WAM required in these credit courses / units to achieve desired CGPA" END AS "Target GPA / WAM required in these credit courses / units to achieve desired CGPA",
-       CASE WHEN "First strategic intervention" = 0 THEN 'AIP cannot be submitted' ELSE "First strategic intervention" END AS "First strategic intervention",
-       CASE WHEN "Reason for first strategic intervention" = 0 THEN 'AIP cannot be submitted' ELSE "Reason for first strategic intervention" END AS "Reason for first strategic intervention",
-       CASE WHEN "Monitoring of first strategic intervention" = 0 THEN 'AIP cannot be submitted' ELSE "Monitoring of first strategic intervention" END AS "Monitoring of first strategic intervention",
+       "Interventions Required?",
+       CASE WHEN "Is the student's attainment improving or declining from last transcript?" = 0 THEN 'Interventions not required' ELSE "Is the student's attainment improving or declining from last transcript?" END AS "Is the student's attainment improving or declining from last transcript?",
+       CASE WHEN "Courses failed during pathway status" = 0 THEN 'Interventions not required' ELSE "Courses failed during pathway status" END AS "Courses failed during pathway status",
+       CASE WHEN "Summary of academic challenges" = 0 THEN 'Interventions not required' ELSE "Summary of academic challenges" END AS "Summary of academic challenges",
+       CASE WHEN "Summary of student's attitude and attendance" = 0 THEN 'Interventions not required' ELSE "Summary of student's attitude and attendance" END AS "Summary of student's attitude and attendance",
+       CASE WHEN "Transcript Term" = 0 THEN 'Interventions not required' ELSE "Current cumulative credit hours / units completed" END AS "Current cumulative credit hours / units completed",
+       CASE WHEN "Transcript Term" = 0 THEN 'Interventions not required' ELSE "Credit hours / units remaining until pathway competition" END AS "Credit hours / units remaining until pathway competition",
+       CASE WHEN "Transcript Term" = 0 THEN 'Interventions not required' ELSE "Average CGPA / WAM required in remaining credit hours / units to achieve scholarship attainment benchmarks" END AS "Average CGPA / WAM required in remaining credit hours / units to achieve scholarship attainment benchmarks",
+       CASE WHEN "Transcript Term" = 0 THEN 'Interventions not required' ELSE "Semesters / terms available to achieve scholarship threshold of 2.5 CGPA / 55% WAM" END AS "Semesters / terms available to achieve scholarship threshold of 2.5 CGPA / 55% WAM",
+       CASE WHEN "Intervention Planning - Semester / Term" = 0 THEN 'Interventions not required' ELSE "Intervention Planning - Semester / Term" END AS "Intervention Planning - Semester / Term",
+       CASE WHEN "Transcript Term" = 0 THEN 'Interventions not required' ELSE "Desired target CGPA / WAM for end of semester" END AS "Desired target CGPA / WAM for end of semester",
+       CASE WHEN "Transcript Term" = 0 THEN 'Interventions not required' ELSE "No. of credits / units to be taken" END AS "No. of credits / units to be taken",
+       CASE WHEN "Transcript Term" = 0 THEN 'Interventions not required' ELSE "Target GPA / WAM required in these credit courses / units to achieve desired CGPA" END AS "Target GPA / WAM required in these credit courses / units to achieve desired CGPA",
+       CASE WHEN "First strategic intervention" = 0 THEN 'Interventions not required' ELSE "First strategic intervention" END AS "First strategic intervention",
+       CASE WHEN "Reason for first strategic intervention" = 0 THEN 'Interventions not required' ELSE "Reason for first strategic intervention" END AS "Reason for first strategic intervention",
+       CASE WHEN "Monitoring of first strategic intervention" = 0 THEN 'Interventions not required' ELSE "Monitoring of first strategic intervention" END AS "Monitoring of first strategic intervention",
        CASE WHEN "Follow up (FSI) : 15th of the month" = 0 THEN 'Further AIP Follow-up not required - Refer to column AR for remark' ELSE "Follow up (FSI) : 15th of the month" END AS "Follow up (FSI) : 15th of the month",
        CASE WHEN "Follow up (FSI) : 30th of the month" = 0 THEN 'Further AIP Follow-up not required - Refer to column AR for remark' ELSE "Follow up (FSI) : 30th of the month" END AS "Follow up (FSI) : 30th of the month",
-       CASE WHEN "Second strategic intervention" = 0 THEN 'AIP cannot be submitted' ELSE "Second strategic intervention" END AS "Second strategic intervention",
-       CASE WHEN "Reason for second strategic intervention" = 0 THEN 'AIP cannot be submitted' ELSE "Reason for second strategic intervention" END AS "Reason for second strategic intervention",
-       CASE WHEN "Monitoring of second strategic intervention" = 0 THEN 'AIP cannot be submitted' ELSE "Monitoring of second strategic intervention" END AS "Monitoring of second strategic intervention",
+       CASE WHEN "Second strategic intervention" = 0 THEN 'Interventions not required' ELSE "Second strategic intervention" END AS "Second strategic intervention",
+       CASE WHEN "Reason for second strategic intervention" = 0 THEN 'Interventions not required' ELSE "Reason for second strategic intervention" END AS "Reason for second strategic intervention",
+       CASE WHEN "Monitoring of second strategic intervention" = 0 THEN 'Interventions not required' ELSE "Monitoring of second strategic intervention" END AS "Monitoring of second strategic intervention",
        CASE WHEN "Follow up (SSI) : 15th of the month" = 0 THEN 'Further AIP Follow-up not required - Refer to column AR for remark' ELSE "Follow up (SSI) : 15th of the month" END AS "Follow up (SSI) : 15th of the month",
        CASE WHEN "Follow up (SSI) : 30th of the month" = 0 THEN 'Further AIP Follow-up not required - Refer to column AR for remark' ELSE "Follow up (SSI) : 30th of the month" END AS "Follow up (SSI) : 30th of the month",
-       CASE WHEN "Third strategic intervention" = 0 THEN 'AIP cannot be submitted' ELSE "Third strategic intervention" END AS "Third strategic intervention",
-       CASE WHEN "Reason for third strategic intervention" = 0 THEN 'AIP cannot be submitted' ELSE "Reason for third strategic intervention" END AS "Reason for third strategic intervention",
-       CASE WHEN "Monitoring of third strategic intervention" = 0 THEN 'AIP cannot be submitted' ELSE "Monitoring of third strategic intervention" END AS "Monitoring of third strategic intervention",
+       CASE WHEN "Third strategic intervention" = 0 THEN 'Interventions not required' ELSE "Third strategic intervention" END AS "Third strategic intervention",
+       CASE WHEN "Reason for third strategic intervention" = 0 THEN 'Interventions not required' ELSE "Reason for third strategic intervention" END AS "Reason for third strategic intervention",
+       CASE WHEN "Monitoring of third strategic intervention" = 0 THEN 'Interventions not required' ELSE "Monitoring of third strategic intervention" END AS "Monitoring of third strategic intervention",
        CASE WHEN "Follow up (TSI) : 15th of the month" = 0 THEN 'Further AIP Follow-up not required - Refer to column AR for remark' ELSE "Follow up (TSI) : 15th of the month" END AS "Follow up (TSI) : 15th of the month",
        CASE WHEN "Follow up (TSI) : 30th of the month" = 0 THEN 'Further AIP Follow-up not required - Refer to column AR for remark' ELSE "Follow up (TSI) : 30th of the month" END AS "Follow up (TSI) : 30th of the month",
        CASE WHEN "Further AIP Required" IN ("No","#N/A") OR "Further AIP Required" IS NULL THEN 'No' ELSE "Further AIP Required" END AS "Further AIP Required",
+       CASE WHEN "Interventions not required" = "No - Reason provided below" THEN "Reason for interventions not required" END AS "Reason for interventions not required",
        CASE WHEN "Further AIP Required" = "Yes" THEN '-'
-            WHEN ("Reason for not submitting follow up on AIP" = "#N/A" OR "Reason for not submitting follow up on AIP" IS NULL) AND "Third strategic intervention" = 0 THEN 'AIP cannot be submitted'
+            WHEN ("Reason for not submitting follow up on AIP" = "#N/A" OR "Reason for not submitting follow up on AIP" IS NULL) AND "Third strategic intervention" = 0 THEN 'Interventions not required'
             ELSE "Reason for not submitting follow up on AIP" END AS "Reason for not submitting follow up on AIP",
        CASE WHEN "Reason for not submitting follow up on AIP" IN ("Transcript received: WAM above 55%", "Transcript received: CGPA above 2.5") THEN "Latest Transcript Grades (for students who don't require follow-up AIP)"
             WHEN "Reason for not submitting follow up on AIP" IN ("Student transferring to new institution", "Student terminated", "Student on National Service", "Medical Emergency") THEN 'Not Required'
@@ -144,8 +145,7 @@ WITH base1 AS (SELECT "ADEK Applicant ID",
 FROM aip_master)
 
 SELECT * FROM base1
-WHERE "AIP Reason" <> "AIP cannot be submitted"
-  AND "_followup_iso" IS NOT NULL
+WHERE "_followup_iso" IS NOT NULL
   AND "_followup_iso" > ?
   AND "_followup_iso" <= ?;
 
